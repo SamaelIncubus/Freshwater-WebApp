@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | Plenty of Fresh
+{% endblock %}
+
+{% block content %}
+
+<div class="selector">
+    <button class="btn btn-primary" onclick="window.location.href='{{ url_for('dashboard_location') }}'">By
+        Location</button>
+    <button class="btn btn-primary" onclick="window.location.href='{{ url_for('dashboard_specie') }}'">By
+        Specie</button>
+</div>
+
+<img src="{{ url_for('static', 
+            filename='images/placeholder.png') }}" alt="Map" class="picture">
+
+<section class="dashboard">
+
+    <h1>Location/Specie Name</h1>
+
+    <div class="chart-list">
+
+        <!-- Species 1 -->
+        <article class="species-card">
+
+            <div class="species-info">
+                <h3>Common Name</h3>
+                <p>Scientific / Latin name</p>
+            </div>
+
+            <div class="measurements">
+
+                <div class="measurement">
+                    <span class="measurement-label">Length</span>
+                    <div class="bar-track">
+                        <div class="bar-fill length-fill" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="measurement">
+                    <span class="measurement-label">Weight</span>
+                    <div class="bar-track">
+                        <div class="bar-fill weight-fill" style="width: 52%"></div>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- Species 2 -->
+        <article class="species-card">
+
+            <div class="species-info">
+                <h3>Common Name</h3>
+                <p>Scientific / Latin name</p>
+            </div>
+
+            <div class="measurements">
+
+                <div class="measurement">
+                    <span class="measurement-label">Length</span>
+                    <div class="bar-track">
+                        <div class="bar-fill length-fill" style="width: 65%"></div>
+                    </div>
+                </div>
+
+                <div class="measurement">
+                    <span class="measurement-label">Weight</span>
+                    <div class="bar-track">
+                        <div class="bar-fill weight-fill" style="width: 75%"></div>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- Species 3 -->
+        <article class="species-card">
+
+            <div class="species-info">
+                <h3>Common Name</h3>
+                <p>Scientific / Latin name</p>
+            </div>
+
+            <div class="measurements">
+
+                <div class="measurement">
+                    <span class="measurement-label">Length</span>
+                    <div class="bar-track">
+                        <div class="bar-fill length-fill" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="measurement">
+                    <span class="measurement-label">Weight</span>
+                    <div class="bar-track">
+                        <div class="bar-fill weight-fill" style="width: 52%"></div>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- Species 4 -->
+        <article class="species-card">
+
+            <div class="species-info">
+                <h3>Common Name</h3>
+                <p>Scientific / Latin name</p>
+            </div>
+
+            <div class="measurements">
+
+                <div class="measurement">
+                    <span class="measurement-label">Length</span>
+                    <div class="bar-track">
+                        <div class="bar-fill length-fill" style="width: 65%"></div>
+                    </div>
+                </div>
+
+                <div class="measurement">
+                    <span class="measurement-label">Weight</span>
+                    <div class="bar-track">
+                        <div class="bar-fill weight-fill" style="width: 75%"></div>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+    </div>
+</section>
+
+{% endblock %}
