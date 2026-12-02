@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, url_for, request, jsonify
+from flask import Flask, render_template, redirect, url_for, jsonify
 import sqlite3
 import os
 
@@ -26,16 +26,83 @@ def dashboard():
     return render_template("dashboard.html")
 
 
+# Add/replace these catalogue routes in root.py.
+# Keep your existing get_db_connection() function.
+from flask import render_template, redirect, url_for
+
+CATALOGUE_IMAGES = {
+    151: "barbel.png",
+    312: "brook_lamprey_ammocoete.jpg",
+    111: "brown_trout.jpg",
+    152: "chub.jpg",
+    153: "dace.jpg",
+    241: "european_eel.png",
+    154: "grayling.jpg",
+    193: "gudgeon.jpg",
+    211: "perch.jpg",
+    213: "pike.jpg",
+    194: "roach.jpg",
+    198: "ruffe.jpg",
+    199: "silver_bream.jpg",
+}
+
 @app.route("/catalogue/")
 def catalogue():
-    return render_template("catalogue/catalogue.html")
+    return redirect(url_for("catalogue_species"))
 
 @app.route("/catalogue/specie")
-def catalogue_specie():
-    return render_template("catalogue/catalogue_specie.html")
-#@app.route("/catalogue/<specie>")
-#def catalogue_specie(int: SPECIES_ID):
-#   return render_template("catalogue/catalogue_specie.html")
+def catalogue_species():
+    conn = get_db_connection()
+    try:
+        species = conn.execute("""
+            SELECT SPECIES_ID, SPECIES_NAME, LATIN_NAME
+            FROM fresh
+            GROUP BY SPECIES_ID, SPECIES_NAME, LATIN_NAME
+            ORDER BY SPECIES_NAME
+        """).fetchall()
+        return render_template(
+            "catalogue/catalogue_specie.html",
+            species=species,
+            catalogue_images=CATALOGUE_IMAGES
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/catalogue/specie/<int:species_id>")
+def species_detail(species_id):
+    conn = get_db_connection()
+    try:
+        species = conn.execute("""
+            SELECT
+                f.SPECIES_ID,
+                f.SPECIES_NAME,
+                f.LATIN_NAME,
+                AVG(f.FISH_LENGTH) AS average_length,
+                COUNT(f.FISH_LENGTH) AS fish_count,
+                d.description
+            FROM fresh f
+            LEFT JOIN species_details d
+                ON f.SPECIES_ID = d.species_id
+            WHERE f.SPECIES_ID = ?
+            GROUP BY
+                f.SPECIES_ID,
+                f.SPECIES_NAME,
+                f.LATIN_NAME,
+                d.description
+        """, (species_id,)).fetchone()
+
+        if species is None:
+            return "Species not found", 404
+
+        return render_template(
+            "catalogue/catalogue_specie_detail.html",
+            species=species,
+            image_filename=CATALOGUE_IMAGES.get(species_id)
+        )
+    finally:
+        conn.close()
+
 
 @app.route("/log_in")
 def log_in():
