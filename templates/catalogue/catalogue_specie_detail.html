@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}{{ species['SPECIES_NAME'] }} | Fish Catalogue{% endblock %}
+
+{% block content %}
+<div class="species-detail">
+    <a class="back-link" href="{{ url_for('catalogue_species') }}">← Back to fish catalogue</a>
+
+    <div class="species-detail-layout">
+        <div class="species-detail-image">
+            {% if image_filename %}
+            <img src="{{ url_for('static', filename='images/species/' ~ image_filename) }}"
+                alt="{{ species['SPECIES_NAME'] }}">
+            {% else %}
+            <div class="species-image-placeholder">Photograph coming soon</div>
+            {% endif %}
+        </div>
+
+        <div class="species-detail-info">
+            <h1>{{ species['SPECIES_NAME'] }}</h1>
+            <p class="latin-name"><em>{{ species['LATIN_NAME'] }}</em></p>
+
+            <h2>Dataset information</h2>
+            <p>This species appears in the freshwater sampling dataset.</p>
+
+            <dl class="species-stats">
+                <div>
+                    <dt>Average recorded length</dt>
+                    <dd>
+                        {% if species['average_length'] is not none %}
+                        {{ "%.2f"|format(species['average_length']) }} mm
+                        {% else %}
+                        No length data
+                        {% endif %}
+                    </dd>
+                </div>
+                <div>
+                    <dt>Fish with a recorded length</dt>
+                    <dd>{{ species['fish_count'] }}</dd>
+                </div>
+            </dl>
+
+            {% if species['SPECIES_ID'] == 312 %}
+            <p class="species-note">
+                The dataset label refers to the ammocoete (larval) stage of the
+                brook lamprey. Make sure the image used here depicts that stage.
+            </p>
+            {% elif species['SPECIES_ID'] == 111 %}
+            <p class="species-note">
+                The dataset combines brown trout and sea trout under the name
+                <em>Salmo trutta</em>.
+            </p>
+            {% endif %}
+
+            <h3>About this species</h3>
+
+            <p>
+                {{ species.description or
+                "Information about this species is coming soon." }}
+            </p>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
