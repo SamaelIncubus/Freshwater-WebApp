@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | Plenty of Fresh
+{% endblock %}
+
+{% block content %}
+<div class="fish-dashboard">
+
+    <h2>Fish Length by Species and Location</h2>
+
+    <div class="filter-container">
+
+        <div>
+            <label for="location-filter">
+                Select Location:
+            </label>
+
+            <select id="location-filter">
+                <option value="All locations">
+                    All locations
+                </option>
+            </select>
+        </div>
+
+        <div>
+            <label for="species-filter">
+                Select Species:
+            </label>
+
+            <select id="species-filter">
+                <option value="All species">
+                    All species
+                </option>
+            </select>
+        </div>
+
+    </div>
+
+    <div id="fish-chart"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+
+<script src="{{ url_for('static',
+    filename='js/fish-chart.js') }}"></script>
+
+{% endblock %}
