@@ -1,6 +1,7 @@
 from flask import (
     Flask, render_template, redirect, url_for,
-    request, jsonify, session, flash
+    request, jsonify, session, flash,
+    send_from_directory, make_response
 )
 from functools import wraps
 from werkzeug.security import (
@@ -64,10 +65,6 @@ def home():
 def dashboard():
     return render_template("dashboard.html")
 
-
-# Add/replace these catalogue routes in root.py.
-# Keep your existing get_db_connection() function.
-from flask import render_template, redirect, url_for
 
 CATALOGUE_IMAGES = {
     151: "barbel.png",
@@ -735,3 +732,72 @@ def fish_lengths():
 
     finally:
         conn.close()
+
+@app.route("/api/offline-species")
+def offline_species():
+    conn = get_db_connection()
+
+    try:
+        species = conn.execute("""
+            SELECT
+                f.SPECIES_ID AS species_id,
+                f.SPECIES_NAME AS species_name,
+                f.LATIN_NAME AS latin_name,
+                AVG(f.FISH_LENGTH) AS average_length,
+                COUNT(f.FISH_LENGTH) AS fish_count,
+                d.description AS description
+            FROM fresh AS f
+            LEFT JOIN species_details AS d
+                ON f.SPECIES_ID = d.species_id
+            GROUP BY
+                f.SPECIES_ID,
+                f.SPECIES_NAME,
+                f.LATIN_NAME,
+                d.description
+            ORDER BY f.SPECIES_NAME
+        """).fetchall()
+
+        offline_species_list = []
+
+        for fish in species:
+            species_id = fish["species_id"]
+
+            image_name = CATALOGUE_IMAGES.get(species_id)
+
+            offline_species_list.append({
+                "species_id": species_id,
+                "species_name": fish["species_name"],
+                "latin_name": fish["latin_name"],
+                "description": fish["description"],
+                "average_length": fish["average_length"],
+                "fish_count": fish["fish_count"],
+                "image_url": (
+                    url_for(
+                        "static",
+                        filename="images/species/" + image_name
+                    )
+                    if image_name else None
+                ),
+                "detail_url": url_for(
+                    "species_detail",
+                    species_id=species_id
+                )
+            })
+
+        return jsonify(offline_species_list)
+
+    finally:
+        conn.close()
+
+@app.route("/service-worker.js")
+def service_worker():
+    response = make_response(
+        send_from_directory(
+            os.path.join(app.root_path, "static"),
+            "service-worker.js"
+        )
+    )
+
+    response.headers["Service-Worker-Allowed"] = "/"
+
+    return response
