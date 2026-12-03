@@ -6,6 +6,7 @@
 
 <div class="container py-5">
 
+    <!-- Title -->
     <div class="mb-4">
         <h1>Edit Fish Record</h1>
         <p class="text-muted">
@@ -13,16 +14,19 @@
         </p>
     </div>
 
+    <!-- From for Update -->
     <div class="card border-0 shadow-sm p-4">
 
         <form method="POST">
 
+            <!-- Record ID -->
             <div class="mb-3">
                 <label class="form-label">Record ID</label>
 
                 <input type="text" class="form-control" value="{{ record.FRESH_ID }}" disabled>
             </div>
 
+            <!-- Specie -->
             <div class="mb-3">
                 <label class="form-label">Species</label>
 
@@ -40,6 +44,7 @@
                 </select>
             </div>
 
+            <!-- Length -->
             <div class="mb-3">
                 <label class="form-label">Fish length (mm)</label>
 
@@ -47,25 +52,30 @@
                     value="{{ record.FISH_LENGTH }}" required>
             </div>
 
+            <!-- Location -->
             <div class="mb-3">
                 <label class="form-label">Sampling location</label>
 
                 <input type="text" name="location" class="form-control" value="{{ record.SITE_PARENT_NAME }}" required>
             </div>
 
+            <!-- Date -->
             <div class="mb-4">
                 <label class="form-label">Sampling date</label>
 
                 <input type="date" name="event_date" class="form-control" value="{{ record.EVENT_DATE }}" required>
             </div>
 
+            <!-- Buttons -->
             <div class="d-flex gap-2">
 
+                <!-- Accept -->
                 <button type="submit" class="btn crud-button">
                     <i class="bi bi-floppy"></i>
                     Save changes
                 </button>
 
+                <!-- Cancel -->
                 <a href="{{ url_for('crud_count') }}" class="btn btn-outline-secondary">
                     Cancel
                 </a>

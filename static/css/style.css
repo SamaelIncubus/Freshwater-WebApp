@@ -233,7 +233,6 @@ a:active {
 }
 
 /* Catalogue */
-/* Styles for the fish catalogue */
 .catalogue-heading {
   margin: 1.5rem 0 2rem;
 }
@@ -439,7 +438,6 @@ a:active {
   border-color: var(--colour-accent);
 }
 
-/* Responsive welcome section */
 @media (max-width: 576px) {
   .crud-welcome {
     padding: 25px;

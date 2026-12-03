@@ -8,6 +8,7 @@
 
     <h2 class="mb-4">Administrator Login</h2>
 
+    <!-- Display of Flash Message  -->
     {% with messages = get_flashed_messages() %}
     {% if messages %}
     {% for message in messages %}
@@ -18,6 +19,7 @@
     {% endif %}
     {% endwith %}
 
+    <!-- Form -->
     <form method="POST" action="{{ url_for('log_in') }}">
 
         <div class="mb-3">

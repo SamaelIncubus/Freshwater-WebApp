@@ -10,6 +10,7 @@
         Return to Catalogue
     </a>
 
+    <!-- Picture of the Specie -->
     <div class="species-detail-layout">
         <div class="species-detail-image">
             {% if image_filename %}
@@ -20,13 +21,18 @@
             {% endif %}
         </div>
 
+        <!-- Specie Details -->
         <div class="species-detail-info">
+
+            <!-- Name -->
             <h1>{{ species['SPECIES_NAME'] }}</h1>
             <p class="latin-name"><em>{{ species['LATIN_NAME'] }}</em></p>
 
+            <!-- Record Info -->
             <h2>Dataset information</h2>
             <p>This species appears in the freshwater sampling dataset.</p>
 
+            <!-- Specie Stats -->
             <dl class="species-stats">
                 <div>
                     <dt>Average recorded length</dt>
@@ -44,6 +50,7 @@
                 </div>
             </dl>
 
+            <!-- Note for Duplicate Record (one is the larval of the other one) in 312 and 111 Specie-->
             {% if species['SPECIES_ID'] == 312 %}
             <p class="species-note">
                 The dataset label refers to the ammocoete (larval) stage of the
@@ -56,6 +63,7 @@
             </p>
             {% endif %}
 
+            <!-- Description Specie -->
             <h3>About this species</h3>
 
             <p>
