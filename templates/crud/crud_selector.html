@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Administration | Plenty of Fresh{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Welcome section -->
+    <div class="crud-welcome mb-5">
+        <h1>Welcome back, {{ session.get('username') }}!</h1>
+        <p>
+            Manage your freshwater fish database and
+            website content from this administration area.
+        </p>
+    </div>
+
+    <!-- Management heading -->
+    <div class="mb-4">
+        <h2>Management</h2>
+        <p class="text-muted">
+            Select a section below to manage its records.
+        </p>
+    </div>
+
+    <!-- Management cards -->
+    <div class="row g-4">
+
+        <!-- Species card -->
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ url_for('crud_specie') }}" class="crud-card-link">
+                <div class="crud-card h-100">
+                    <div class="crud-card-icon">
+                        <i class="bi bi-upc-scan"></i>
+                    </div>
+
+                    <h3>Species</h3>
+
+                    <p>
+                        Manage fish species descriptions and
+                        information displayed in the catalogue.
+                    </p>
+
+                    <span class="btn crud-button mt-auto">
+                        Manage species
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Counts card -->
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ url_for('crud_count') }}" class="crud-card-link">
+                <div class="crud-card h-100">
+                    <div class="crud-card-icon">
+                        <i class="bi bi-database"></i>
+                    </div>
+
+                    <h3>Counts</h3>
+
+                    <p>
+                        Manage fish sampling records, including
+                        fish lengths, sampling locations and dates.
+                    </p>
+
+                    <span class="btn crud-button mt-auto">
+                        Manage counts
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Users card -->
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ url_for('crud_user') }}" class="crud-card-link">
+                <div class="crud-card h-100">
+                    <div class="crud-card-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+
+                    <h3>Users</h3>
+
+                    <p>
+                        Manage user accounts and access
+                        to the administration area.
+                    </p>
+
+                    <span class="btn crud-button mt-auto">
+                        Manage users
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

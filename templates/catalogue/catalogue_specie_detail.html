@@ -4,7 +4,11 @@
 
 {% block content %}
 <div class="species-detail">
-    <a class="back-link" href="{{ url_for('catalogue_species') }}">← Back to fish catalogue</a>
+    <!-- Return to website -->
+    <a href="{{ url_for('catalogue_species') }}" class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        Return to Catalogue
+    </a>
 
     <div class="species-detail-layout">
         <div class="species-detail-image">

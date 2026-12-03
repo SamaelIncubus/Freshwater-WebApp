@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Species | Plenty of Fresh{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Page heading -->
+    <div class="mb-4">
+        <h1>Manage Species</h1>
+        <p class="text-muted">
+            Manage descriptions and information about freshwater fish species.
+        </p>
+    </div>
+
+    <!-- Return link -->
+    <div class="mt-4">
+        <a href="{{ url_for('crud') }}" class="back-link">
+            <i class="bi bi-arrow-left"></i>
+            Back to administration
+        </a>
+    </div>
+
+    <!-- Species table -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h2 class="h5 mb-0">Species list</h2>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Species ID</th>
+                        <th>Common name</th>
+                        <th>Scientific name</th>
+                        <th>Description status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for fish in species %}
+
+                    <tr>
+                        <td>{{ fish.SPECIES_ID }}</td>
+
+                        <td>
+                            {{ fish.SPECIES_NAME }}
+                        </td>
+
+                        <td>
+                            <em>{{ fish.LATIN_NAME }}</em>
+                        </td>
+
+                        <td>
+                            {% if fish.description %}
+                            <span class="badge bg-success">
+                                Added
+                            </span>
+                            {% else %}
+                            <span class="badge bg-warning text-dark">
+                                Missing
+                            </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a href="{{ url_for('edit_species', species_id=fish.SPECIES_ID) }}"
+                                class="btn btn-sm crud-button">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" class="text-center py-4">
+                            No species found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
