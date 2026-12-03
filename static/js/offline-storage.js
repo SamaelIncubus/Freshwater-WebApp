@@ -1,4 +1,4 @@
-
+// Declaration of Constants
 const DATABASE_NAME = "PlentyOfFreshDB";
 const DATABASE_VERSION = 1;
 const STORE_NAME = "species";

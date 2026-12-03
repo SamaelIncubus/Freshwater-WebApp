@@ -11,11 +11,13 @@ Dashboard | Plenty of Fresh
 
     <div class="filter-container">
 
-        <div>
+        <div> 
+            <!-- Title of Filter -->
             <label for="location-filter">
                 Select Location:
             </label>
 
+            <!-- Filter -->
             <select id="location-filter">
                 <option value="All locations" class="option">
                     All locations
@@ -23,11 +25,13 @@ Dashboard | Plenty of Fresh
             </select>
         </div>
 
-        <div>
+        <div> 
+            <!-- Title of Filter -->
             <label for="species-filter">
                 Select Species:
             </label>
 
+            <!-- Filter -->
             <select id="species-filter">
                 <option value="All species">
                     All species
@@ -37,10 +41,12 @@ Dashboard | Plenty of Fresh
 
     </div>
 
+    <!-- Dashboard -->
     <div id="fish-chart"></div>
 
 </div>
 
+<!-- D3 Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 
 <script src="{{ url_for('static',

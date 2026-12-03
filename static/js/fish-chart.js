@@ -1,3 +1,7 @@
+/**
+ * Follow the guide: https://observablehq.com/@d3/horizontal-bar-chart/2 
+ */
+
 // Chart dimensions
 const barHeight = 35;
 const margin = {

@@ -1,4 +1,4 @@
-
+// Declaration of Constants
 const CACHE_NAME = "plenty-of-fresh-v3";
 
 // Files needed to display the website.
