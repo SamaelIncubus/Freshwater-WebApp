@@ -10,12 +10,11 @@
 
 <div class="species-grid">
     {% for fish in species %}
-    <a class="species-card"
-       href="{{ url_for('species_detail', species_id=fish['SPECIES_ID']) }}">
+    <a class="species-card" href="{{ url_for('species_detail', species_id=fish['SPECIES_ID']) }}">
         {% set image_name = catalogue_images.get(fish['SPECIES_ID']) %}
         {% if image_name %}
-        <img src="{{ url_for('static', filename='images/species/' ~ image_name) }}"
-             alt="{{ fish['SPECIES_NAME'] }}" loading="lazy">
+        <img src="{{ url_for('static', filename='images/species/' ~ image_name) }}" alt="{{ fish['SPECIES_NAME'] }}"
+            loading="lazy">
         {% else %}
         <div class="species-image-placeholder">Photograph coming soon</div>
         {% endif %}

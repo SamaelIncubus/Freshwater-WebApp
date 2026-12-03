@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Edit User | Plenty of Fresh{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <h1>Edit User</h1>
+        <p class="text-muted">
+            Update the account details and access permissions.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4">
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+
+                <input type="text" name="username" class="form-control" value="{{ user.username }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">New password</label>
+
+                <input type="password" name="password" class="form-control"
+                    placeholder="Leave blank to keep current password">
+
+                <small class="text-muted">
+                    Only enter a password if you want to change it.
+                </small>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">User role</label>
+
+                <select name="role" class="form-select">
+
+                    <option value="user" {% if user.role=='user' %}selected{% endif %}>
+                        User
+                    </option>
+
+                    <option value="admin" {% if user.role=='admin' %}selected{% endif %}>
+                        Administrator
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <button type="submit" class="btn crud-button">
+                    <i class="bi bi-floppy"></i>
+                    Save changes
+                </button>
+
+                <a href="{{ url_for('crud_user') }}" class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
