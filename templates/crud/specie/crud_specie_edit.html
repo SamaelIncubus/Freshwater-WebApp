@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Species | Plenty of Fresh{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <h1>Edit Species</h1>
+        <p class="text-muted">
+            Update the description of this freshwater fish species.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4">
+
+        <form method="POST">
+
+            <!-- Common name -->
+            <div class="mb-3">
+                <label class="form-label">
+                    Common name
+                </label>
+
+                <input type="text" class="form-control" value="{{ species.SPECIES_NAME }}" disabled>
+            </div>
+
+            <!-- Scientific name -->
+            <div class="mb-3">
+                <label class="form-label">
+                    Scientific name
+                </label>
+
+                <input type="text" class="form-control" value="{{ species.LATIN_NAME }}" disabled>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-4">
+                <label for="description" class="form-label">
+                    Species description
+                </label>
+
+                <textarea id="description" name="description" class="form-control" rows="7"
+                    placeholder="Enter a description for this species...">{{ species.description or '' }}</textarea>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+
+                <button type="submit" class="btn crud-button">
+                    <i class="bi bi-floppy"></i>
+                    Save description
+                </button>
+
+                <a href="{{ url_for('crud_specie') }}" class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Counts | Plenty of Fresh{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <h1>Manage Fish Records</h1>
+        <p class="text-muted">
+            Add, view, edit and delete freshwater fish sampling records.
+        </p>
+    </div>
+
+    <!-- Return link -->
+    <div class="mt-4">
+        <a href="{{ url_for('crud') }}" class="back-link">
+            <i class="bi bi-arrow-left"></i>
+            Back to administration
+        </a>
+    </div>
+
+    <!-- Add record form -->
+    <div class="card border-0 shadow-sm p-4 mb-5">
+
+        <h2 class="h5 mb-3">Add a new record</h2>
+
+        <form method="POST" action="{{ url_for('add_count') }}">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Species</label>
+
+                    <select name="species_id" class="form-select" required>
+                        <option value="">Select a species</option>
+
+                        {% for fish in records|unique(attribute='SPECIES_ID') %}
+                        <option value="{{ fish.SPECIES_ID }}">
+                            {{ fish.SPECIES_NAME }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Fish length (mm)</label>
+
+                    <input type="number" name="fish_length" class="form-control" min="0.01" step="any" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Sampling location</label>
+
+                    <input type="text" name="location" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Sampling date</label>
+
+                    <input type="date" name="event_date" class="form-control" required>
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn crud-button">
+                        <i class="bi bi-plus-lg"></i>
+                        Add record
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Records table -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white py-3">
+            <h2 class="h5 mb-0">
+                Fish sampling records
+                <span class="badge bg-secondary">
+                    {{ total_records }} records
+                </span>
+            </h2>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Species</th>
+                        <th>Length (mm)</th>
+                        <th>Location</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+                        <td>{{ record.FRESH_ID }}</td>
+
+                        <td>
+                            {{ record.SPECIES_NAME }}
+                            <br>
+                            <small class="text-muted">
+                                <em>{{ record.LATIN_NAME }}</em>
+                            </small>
+                        </td>
+
+                        <td>{{ record.FISH_LENGTH }}</td>
+
+                        <td>{{ record.SITE_PARENT_NAME }}</td>
+
+                        <td>{{ record.EVENT_DATE }}</td>
+
+                        <td>
+                            <div class="d-flex gap-2">
+
+                                <a href="{{ url_for('edit_count', fresh_id=record.FRESH_ID) }}"
+                                    class="btn btn-sm crud-button">
+                                    <i class="bi bi-pencil-square"></i>
+                                    Edit
+                                </a>
+
+                                <form method="POST" action="{{ url_for('delete_count', fresh_id=record.FRESH_ID) }}"
+                                    onsubmit="return confirm('Are you sure you want to delete this sampling record?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="text-center py-4">
+                            No sampling records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
