@@ -576,10 +576,7 @@ def edit_species(species_id):
             # Display a successfull Flash Message
             flash("Species description updated successfully!")
 
-            return redirect(url_for(
-                "edit_species",
-                species_id=species_id
-            ))
+            return redirect(url_for("crud_specie"))
 
         return render_template(
             "crud/specie/crud_specie_edit.html",
